@@ -1,10 +1,9 @@
 ﻿"""One JSON request per process. Time is measured in teaching periods."""
 from collections import Counter
 from datetime import date
-from contextlib import closing
+from revision_store import revisions, DatabaseError
 import json
 import re
-import sqlite3
 import sys
 
 
@@ -277,27 +276,26 @@ def edit(state, req):
 def execute(req):
     action = req['action']
     require(action in ('generate','save','load','lock','replace','swap','export'), 'Unknown action')
-    with closing(sqlite3.connect(req['db'])) as db, db:
-        db.execute('BEGIN IMMEDIATE')
-        db.execute('CREATE TABLE IF NOT EXISTS revisions (id INTEGER PRIMARY KEY, valid_from TEXT, note TEXT, data TEXT)')
+    with revisions(req['db']) as history:
         asof = date.fromisoformat(req.get('as_of', '9999-12-31')).isoformat()
-        last = db.execute('SELECT id,valid_from,note,data FROM revisions WHERE valid_from<=? ORDER BY valid_from DESC,id DESC LIMIT 1', (asof,)).fetchone()
-        raw = json.loads(last[3]) if last else {}
+        last = history.filter(valid_from__lte=asof).order_by('-valid_from', '-id').first()
+        raw = last.data if last else {}
         if action == 'load':
-            return dict(state=raw or clean({}), revision=last[0] if last else 0,
-                        valid_from=last[1] if last else None, note=last[2] if last else '')
+            return dict(state=raw or clean({}), revision=last.pk if last else 0,
+                        valid_from=last.valid_from if last else None, note=last.note if last else '')
         state = clean(req.get('state', raw) if action in ('save','generate','export') else raw)
         if action == 'export':
             from workbook import export
             validate(state, {r['section'] for r in state['slots']})
-            export(state, req, last[1] if last else req.get('valid_from'))
+            export(state, req, last.valid_from if last else req.get('valid_from'))
             return dict(state=state)
         valid = date.fromisoformat(req['valid_from']).isoformat()
         note = req['note'].strip()
         require(note and len(note) <= 500, 'Change note required')
-        latest = db.execute('SELECT max(id),max(valid_from) FROM revisions').fetchone()
-        require(not latest[0] or valid >= latest[1], 'Backdated revision')
-        require(req.get('revision', latest[0] or 0) == (latest[0] or 0) and asof >= valid, 'Stale revision')
+        latest = history.order_by('-id').first()
+        require(not latest or valid >= latest.valid_from, 'Backdated revision')
+        current = latest.pk if latest else 0
+        require(req.get('revision', current) == current and asof >= valid, 'Stale revision')
         if last and action in ('generate','save'):
             old = {address(r):r for r in raw['slots']}
             new = {address(r):r for r in state['slots']}
@@ -312,9 +310,8 @@ def execute(req):
         elif action != 'save':
             edit(state, req)
         validate(state)
-        cur = db.execute('INSERT INTO revisions(valid_from,note,data) VALUES (?,?,?)',
-                         (valid, note, json.dumps(state)))
-        return dict(state=state, revision=cur.lastrowid)
+        saved = history.create(valid_from=valid, note=note, data=state)
+        return dict(state=state, revision=saved.pk)
 
 
 if __name__ == '__main__':
@@ -322,7 +319,7 @@ if __name__ == '__main__':
         result = dict(ok=True, **execute(json.loads(sys.stdin.buffer.read())))
     except (KeyError, TypeError, AttributeError, IndexError, OverflowError):
         result = dict(ok=False, error='Invalid request fields')
-    except (ValueError, sqlite3.Error, OSError, ImportError) as exc:
+    except (ValueError, DatabaseError, OSError, ImportError) as exc:
         result = dict(ok=False, error=str(exc))
     except Exception:
         result = dict(ok=False, error='Invalid request or workbook')
