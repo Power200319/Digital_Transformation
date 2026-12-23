@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "task_id": "MLCIS-1A-01",
+    "source_file_readonly": "MLCIS_PL_Student_And_Teacher_Schedule_2026_2027_Update_16_12_26.xlsx",
+    "academic_year": "2026-2027",
+    "fixture_only": true,
+    "note": "1A, 1B, 2A-6A are sample test fixtures only. Do not hardcode grades or sections.",
+    "privacy_sanitized": true
+  },
+  "campuses": [
+    { "campus_id": "CMP-PL", "campus_code": "PL", "campus_name": "Prek Leap" },
+    { "campus_id": "CMP-CAR", "campus_code": "CAR", "campus_name": "CAR (cross-campus reference)" },
+    { "campus_id": "CMP-GPP", "campus_code": "GPP", "campus_name": "GPP (cross-campus reference)" }
+  ],
+  "time_templates": {
+    "PRIMARY_4x4": {
+      "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "period_minutes": 45,
+      "lunch_break": "11:10 AM - 1:00 PM",
+      "morning_slots": [
+        { "slot_id": "AM-1", "start": "07:30", "end": "08:15" },
+        { "slot_id": "AM-2", "start": "08:35", "end": "09:20" },
+        { "slot_id": "AM-3", "start": "09:30", "end": "10:15" },
+        { "slot_id": "AM-4", "start": "10:25", "end": "11:10" }
+      ],
+      "afternoon_slots": [
+        { "slot_id": "PM-1", "start": "13:00", "end": "13:45" },
+        { "slot_id": "PM-2", "start": "13:55", "end": "14:40" },
+        { "slot_id": "PM-3", "start": "14:50", "end": "15:35" },
+        { "slot_id": "PM-4", "start": "15:45", "end": "16:30" }
+      ]
+    }
+  },
+  "fixture_classes": [
+    { "class_id": "PL-1A", "campus_id": "CMP-PL", "level": "Primary", "grade": "1", "section": "A", "grade_label": "1A", "source_sheet": "1A&1B", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Khmer", "sep_afternoon": "Int." },
+    { "class_id": "PL-1B", "campus_id": "CMP-PL", "level": "Primary", "grade": "1", "section": "B", "grade_label": "1B", "source_sheet": "1A&1B", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Khmer", "sep_afternoon": "Int." },
+    { "class_id": "PL-2A", "campus_id": "CMP-PL", "level": "Primary", "grade": "2", "section": "A", "grade_label": "2A", "source_sheet": "2A", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Khmer", "sep_afternoon": "Int." },
+    { "class_id": "PL-3A", "campus_id": "CMP-PL", "level": "Primary", "grade": "3", "section": "A", "grade_label": "3A", "source_sheet": "3A", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Int.", "sep_afternoon": "Khmer" },
+    { "class_id": "PL-4A", "campus_id": "CMP-PL", "level": "Primary", "grade": "4", "section": "A", "grade_label": "4A", "source_sheet": "4A", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Khmer", "sep_afternoon": "Int." },
+    { "class_id": "PL-5A", "campus_id": "CMP-PL", "level": "Primary", "grade": "5", "section": "A", "grade_label": "5A", "source_sheet": "5A", "room_label": null, "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Int.", "sep_afternoon": "Khmer" },
+    { "class_id": "PL-6A", "campus_id": "CMP-PL", "level": "Primary", "grade": "6", "section": "A", "grade_label": "6A", "source_sheet": "6A", "room_label": "តាព្រហ្ម", "template_type": "PRIMARY_4x4", "has_monthly_swap": true, "sep_morning": "Int.", "sep_afternoon": "Khmer" }
+  ],
+  "teachers": [
+    { "teacher_id": "00527", "name_en": "PHATH PHA", "employment_status": "SFT", "subjects": ["English", "Grammar"], "max_hours_per_week": 35, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active" },
+    { "teacher_id": "00528", "name_en": "LEY HANNAFY", "employment_status": "SFT", "subjects": ["Eng-Math"], "max_hours_per_week": 30, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active" },
+    { "teacher_id": "00540", "name_en": "KEANG SREYPICH", "employment_status": "PT", "subjects": ["Eng-Math"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active", "note": "15h PL + 5h CAR in TIMESHEET - PL" },
+    { "teacher_id": "00525", "name_en": "MINH LINA", "employment_status": "SFT", "subjects": ["Science"], "max_hours_per_week": 21, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active" },
+    { "teacher_id": "00538", "name_en": "HAR LYLY", "employment_status": "PT", "subjects": ["Chinese"], "max_hours_per_week": 25, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active" },
+    { "teacher_id": "00529", "name_en": "SENG PHANU", "employment_status": "SFT", "subjects": ["Computer", "Project B.A", "TechBot"], "max_hours_per_week": 23, "max_hours_per_day": null, "homeroom_hours_per_week": 1, "active_status": "Active", "note": "15h Computer + 4h Project B.A + 4h TechBot" },
+    { "teacher_id": "00530", "name_en": "BUNTHORN SANTRA", "employment_status": "SFT", "subjects": ["RoboThink"], "max_hours_per_week": 14, "max_hours_per_day": null, "homeroom_hours_per_week": 2, "active_status": "Active" },
+    { "teacher_id": "00539", "name_en": "SEA KIMSOUR", "employment_status": "PT", "subjects": ["Arts", "Sport"], "max_hours_per_week": 6, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active", "note": "4h Arts (1A-3A) + 2h Sport (7A-8A)" },
+    { "teacher_id": "00518", "name_en": "PAK VANNARO", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" },
+    { "teacher_id": "00524", "name_en": "YOU BOPHA", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" },
+    { "teacher_id": "00519", "name_en": "NEN SENGHOR", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 40, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active", "note": "20h K2-A (out-of-scope reserved) + 20h 2A" },
+    { "teacher_id": "00517", "name_en": "CHEA NAVY", "employment_status": "SFT", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" },
+    { "teacher_id": "00522", "name_en": "SOK SOKUNTHEA", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" },
+    { "teacher_id": "00520", "name_en": "KHIEV SOKHAN", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" },
+    { "teacher_id": "00516", "name_en": "CHHAN CHANNA", "employment_status": "SFT_ASSUMED", "subjects": ["Khmer Curriculum"], "max_hours_per_week": 20, "max_hours_per_day": null, "homeroom_hours_per_week": 0, "active_status": "Active" }
+  ],
+  "reserved_out_of_scope_slots": [
+    { "teacher_id": "00538", "class_ref": "7A", "day": "Mon", "time": "12:05-12:50", "subject": "Chinese", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00538", "class_ref": "7A", "day": "Thu", "time": "15:45-16:30", "subject": "Chinese", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00538", "class_ref": "8A", "day": "Wed", "time": "12:05-12:50", "subject": "Chinese", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00538", "class_ref": "8A", "day": "Thu", "time": "12:05-12:50", "subject": "Chinese", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Mon", "time": "13:00-13:45", "subject": "Computer", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Mon", "time": "13:55-14:40", "subject": "Computer", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Tue", "time": "14:50-15:35", "subject": "TechBot", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Tue", "time": "15:45-16:30", "subject": "TechBot", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Wed", "time": "12:05-12:50", "subject": "Project B.A", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "7A", "day": "Wed", "time": "13:00-13:45", "subject": "Project B.A", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Mon", "time": "07:30-08:15", "subject": "Computer", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Mon", "time": "08:35-09:20", "subject": "Computer", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Wed", "time": "14:50-15:35", "subject": "TechBot", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Wed", "time": "15:45-16:30", "subject": "TechBot", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Thu", "time": "14:50-15:35", "subject": "Project B.A", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00529", "class_ref": "8A", "day": "Thu", "time": "15:45-16:30", "subject": "Project B.A", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "7A", "day": "Mon", "time": "14:50-15:35", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "7A", "day": "Mon", "time": "15:45-16:30", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "7A", "day": "Wed", "time": "15:45-16:30", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "7A", "day": "Thu", "time": "13:00-13:45", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "7A", "day": "Fri", "time": "14:50-15:35", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "8A", "day": "Mon", "time": "10:25-11:10", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "8A", "day": "Tue", "time": "14:50-15:35", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "8A", "day": "Tue", "time": "15:45-16:30", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00540", "class_ref": "8A", "day": "Fri", "time": "13:55-14:40", "subject": "Eng-Math", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00539", "class_ref": "7A", "day": "Fri", "time": "15:45-16:30", "subject": "Sport", "reason": "Reserved_OutOfScope_Grade" },
+    { "teacher_id": "00539", "class_ref": "8A", "day": "Fri", "time": "10:25-11:10", "subject": "Sport", "reason": "Reserved_OutOfScope_Grade" }
+  ],
+  "data_quality_flags": [
+    { "id": "DQ-01", "sheet": "K1-A", "cell": "O20", "issue": "Last Time Swift month reads 'Sep' instead of 'Aug'. (1A-6A sheets are correct: Sep-Aug)." },
+    { "id": "DQ-02", "sheet": "7A (2), 8A (2)", "cell": "B12:M12 vs B15", "issue": "Lunch break reads '11:10 AM - 1:00 PM' while PM period 1 starts at '12:05 - 12:50 PM'." },
+    { "id": "DQ-03", "sheet": "Multiple", "cell": "Teacher names", "issue": "Minor spelling variants (Minh/Mith Lina, Har/Ha Lyly, Phath/Phat Pha, Chhan/Chhorn Channa, Pak/Mok Vannaro/Vannara). Always join by teacher_id." },
+    { "id": "DQ-04", "sheet": "TIMESHEET - PL", "cell": "I26", "issue": "Teacher 00529 Computer listed as 15 hrs; scheduled total in 1A-6A (10) + 7A-8A (4) = 14 hrs (1 hr variance)." },
+    { "id": "DQ-05", "sheet": "TIMESHEET - PL", "cell": "I15:I16", "issue": "Teacher 00540 listed 15h PL + 5h CAR; scheduled total in 6A (5) + 7A (5) + 8A (4) = 14 hrs." }
+  ]
+}

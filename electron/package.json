@@ -1,0 +1,11 @@
+{
+  "name": "mlcis-schedule-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MLCIS Phase 1A Dynamic Auto Generate Schedule Desktop UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test ../frontend/test/logic.test.js"
+  }
+}

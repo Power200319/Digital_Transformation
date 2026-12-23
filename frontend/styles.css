@@ -1,0 +1,282 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #d9e1ec;
+  --text: #172033;
+  --muted: #5a677d;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --lock-bg: #ede9fe;
+  --lock-text: #5b21b6;
+  --font: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS Battambang", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand .subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge.ok { background: var(--success-bg); color: var(--success); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.err { background: var(--danger-bg); color: var(--danger); }
+.badge.lock { background: var(--lock-bg); color: var(--lock-text); }
+
+input, select, button {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+input[type="text"], input[type="number"], input[type="date"], select {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input.wide { min-width: 220px; }
+input.note-input { min-width: 190px; }
+
+button {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { background: var(--surface-alt); }
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+button.primary:hover { background: var(--primary-hover); }
+button.danger {
+  color: var(--danger);
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+button.small { padding: 2px 7px; font-size: 11px; }
+
+.status-bar {
+  padding: 6px 16px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.status-bar.error { background: var(--danger-bg); color: var(--danger); font-weight: 600; }
+.status-bar.success { background: var(--success-bg); color: var(--success); }
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 16px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 7px 14px;
+  background: transparent;
+  color: var(--muted);
+}
+.tab.active {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+main {
+  padding: 14px 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card h3 {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+}
+
+.timetable td.slot-cell {
+  min-width: 120px;
+  height: 54px;
+  cursor: pointer;
+  background: #fff;
+}
+.timetable td.slot-cell:hover { background: #eff6ff; }
+.timetable td.slot-cell.locked { background: var(--lock-bg); }
+.timetable td.slot-cell.selected { outline: 2px solid var(--primary); }
+.timetable td.slot-cell.reserved { background: var(--warn-bg); }
+.timetable tr.break-row td {
+  background: #e2e8f0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 11px;
+  color: #334155;
+  padding: 3px;
+}
+
+.slot-subject { font-weight: 700; }
+.slot-meta { font-size: 11px; color: var(--muted); }
+
+.tree-campus { margin-bottom: 8px; border-left: 3px solid var(--primary); padding-left: 10px; }
+.tree-level { margin: 4px 0; }
+.tree-grade { margin: 4px 0 4px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  font-size: 12px;
+}
+
+.swift-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.swift-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--surface-alt);
+}
+.swift-box strong { display: block; margin-bottom: 4px; }
+.swift-box .pm { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.conflict-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--danger);
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.privacy-banner {
+  font-size: 11px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 960px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .swift-grid { grid-template-columns: repeat(3, 1fr); }
+}
